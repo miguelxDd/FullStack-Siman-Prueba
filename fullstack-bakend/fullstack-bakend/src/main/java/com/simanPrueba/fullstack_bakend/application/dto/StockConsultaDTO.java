@@ -13,6 +13,7 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 public class StockConsultaDTO {
     
+    private Long id; // ID único para React key (producto_bodega.id)
     private Long productoId;
     private String productoCodigo;
     private String productoNombre;
