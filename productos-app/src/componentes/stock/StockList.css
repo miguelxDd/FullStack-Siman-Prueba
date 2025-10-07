@@ -1,0 +1,58 @@
+.stock-container {
+    padding: 1rem;
+}
+
+.datatable-stock {
+    font-size: 0.95rem;
+}
+
+.datatable-stock .p-datatable-header {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    padding: 1rem;
+}
+
+.datatable-stock .p-badge {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.field {
+    margin-bottom: 1.5rem;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.text-red-500 {
+    color: #ef4444;
+}
+
+.p-error {
+    color: #e24c4c;
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+}
+
+@media screen and (max-width: 768px) {
+    .stock-container {
+        padding: 0.5rem;
+    }
+    
+    .datatable-stock {
+        font-size: 0.85rem;
+    }
+}

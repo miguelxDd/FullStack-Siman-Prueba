@@ -3,19 +3,24 @@ package com.simanPrueba.fullstack_bakend.entidad;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
-@Entity
-@Table(name = "detalle_ventas")
+
+/**
+ * @deprecated Esta entidad es parte del sistema legacy de ventas. Sistema de ventas será rediseñado.
+ */
+@Deprecated
+// @Entity // Comentado porque referencia entidad.Producto deprecada
+// @Table(name = "detalle_ventas")
 public class DetalleVenta {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "venta_id", nullable = false)
+    // @ManyToOne // Comentado - ya no es @Entity
+    // @JoinColumn(name = "venta_id", nullable = false)
     private Venta venta;
 
-    @ManyToOne
-    @JoinColumn(name = "producto_id", nullable = false)
+    // @ManyToOne // Comentado - Producto ya no es @Entity
+    // @JoinColumn(name = "producto_id", nullable = false)
     private Producto producto;
 
     private Integer cantidad;

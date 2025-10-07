@@ -1,0 +1,67 @@
+.movimientos-container {
+    padding: 1rem;
+}
+
+.movimientos-card {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.field {
+    margin-bottom: 1.5rem;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.text-red-500 {
+    color: #ef4444;
+}
+
+.text-muted {
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+
+.p-error {
+    color: #e24c4c;
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+}
+
+.alert {
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.25rem;
+}
+
+.alert-info {
+    color: #055160;
+    background-color: #cff4fc;
+    border-color: #b6effb;
+}
+
+.alert i {
+    vertical-align: middle;
+}
+
+.p-tabview .p-tabview-panels {
+    background: #ffffff;
+    padding: 1.25rem;
+    border: 1px solid #dee2e6;
+    border-top: 0;
+}
+
+@media screen and (max-width: 768px) {
+    .movimientos-container {
+        padding: 0.5rem;
+    }
+    
+    .movimientos-card {
+        max-width: 100%;
+    }
+}

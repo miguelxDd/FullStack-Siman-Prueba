@@ -12,8 +12,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-@RestController
-@RequestMapping("/ventas")
+/**
+ * @deprecated Controlador del sistema legacy de ventas. Sistema de ventas será rediseñado.
+ */
+@Deprecated
+// @RestController // Comentado - usa servicios legacy deprecados
+// @RequestMapping("/ventas")
 public class VentaControlador {
     private final VentaServicio ventaServicio;
 

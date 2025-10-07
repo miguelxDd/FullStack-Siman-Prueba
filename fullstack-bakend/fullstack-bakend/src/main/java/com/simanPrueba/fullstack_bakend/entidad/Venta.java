@@ -6,8 +6,12 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
-@Entity
-@Table(name = "ventas")
+/**
+ * @deprecated Esta entidad es parte del sistema legacy de ventas. Sistema de ventas será rediseñado.
+ */
+@Deprecated
+// @Entity // Comentado porque referencia DetalleVenta deprecada
+// @Table(name = "ventas")
 public class Venta {
 
     @Id
@@ -22,7 +26,7 @@ public class Venta {
 
     private BigDecimal total;
 
-    @OneToMany(mappedBy = "venta", cascade = CascadeType.ALL)
+    // @OneToMany(mappedBy = "venta", cascade = CascadeType.ALL) // Comentado - DetalleVenta ya no es @Entity
     private List<DetalleVenta> detalles;
 
     //constructor

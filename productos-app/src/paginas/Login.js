@@ -2,9 +2,10 @@ import React, { useState } from "react";
 import Swal from "sweetalert2";
 import axios from "axios";
 import { FaUserAlt, FaLock, FaIdBadge, FaEnvelope } from "react-icons/fa";
+import { jwtDecode } from "jwt-decode";
 
 
-const Login = ({ onLoginExitoso }) => {
+const Login = () => {
   const [modo, setModo] = useState("login"); // "login" o "register"
   const [credenciales, setCredenciales] = useState({
     nombre: "",
@@ -42,22 +43,44 @@ const Login = ({ onLoginExitoso }) => {
           };
 
     try {
-      const response = await axios.post(url, data);
-      console.log("Respuesta completa del backend:", response.data);
+  const response = await axios.post(url, data);
+  // Evitar imprimir tokens en la consola por seguridad.
+  // Si necesitas depurar, mostramos una versión enmascarada.
+  const safeData = { ...response.data };
+  if (safeData.accessToken) safeData.accessToken = '***REDACTED***';
+  if (safeData.refreshToken) safeData.refreshToken = '***REDACTED***';
+  console.debug("Respuesta backend (sin tokens):", safeData);
 
 
       if (modo === "login") {
         
         const { accessToken, refreshToken } = response.data;
 
-        // Decodifica el token para obtener el campo "roles"
-
+        // Guardar tokens en localStorage
         localStorage.setItem("token", accessToken);
         localStorage.setItem("refreshToken", refreshToken);
 
+        // Decodificar token para obtener roles
+        const decoded = jwtDecode(accessToken);
+        const roles = decoded.roles || decoded.authorities || [];
+        
+        // Normalizar roles (remover ROLE_ si existe y convertir a uppercase)
+        const rolesNormalizados = (Array.isArray(roles) ? roles : [roles])
+          .map(r => typeof r === 'string' ? r.replace('ROLE_', '').toUpperCase() : r);
 
-        Swal.fire("¡Éxito!", "Inicio de sesión exitoso.", "success");
-        onLoginExitoso(accessToken, refreshToken);
+        console.log("✅ Token guardado. Roles:", rolesNormalizados);
+        
+        // Redirigir según el rol después de mostrar el mensaje
+        await Swal.fire("¡Éxito!", "Inicio de sesión exitoso.", "success");
+        
+        // Usar window.location para forzar recarga completa y asegurar que el token esté disponible
+        if (rolesNormalizados.includes('ADMIN')) {
+          window.location.href = '/admin';
+        } else if (rolesNormalizados.includes('OPERADOR')) {
+          window.location.href = '/operador';
+        } else {
+          window.location.href = '/productos';
+        }
       } else {
         Swal.fire(
           "¡Registro exitoso!",

@@ -3,7 +3,6 @@ package com.simanPrueba.fullstack_bakend.servicio;
 import com.simanPrueba.fullstack_bakend.dto.VentaRequest;
 import com.simanPrueba.fullstack_bakend.entidad.Cliente;
 import com.simanPrueba.fullstack_bakend.entidad.DetalleVenta;
-import com.simanPrueba.fullstack_bakend.entidad.Producto;
 import com.simanPrueba.fullstack_bakend.entidad.Venta;
 import com.simanPrueba.fullstack_bakend.repositorio.ClienteRepositorio;
 import com.simanPrueba.fullstack_bakend.repositorio.DetalleVentaRepositorio;
@@ -16,7 +15,12 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-@Service
+/**
+ * @deprecated Este servicio es legacy y usa entidades antiguas.
+ * Para nuevas ventas que afecten inventario, usar MovimientoService.
+ */
+@Deprecated
+// @Service // Comentado - usa entidades legacy deprecadas
 public class VentaServicio {
 
     private final VentaRepositorio ventaRepositorio;
@@ -49,29 +53,21 @@ public class VentaServicio {
         List<DetalleVenta> detalles = new ArrayList<>();
         BigDecimal totalVenta = BigDecimal.ZERO;
 
+        // TODO: Este método completo está deprecado
+        // ProductoRepositorio ahora retorna domain.Producto (sin getPrecio, getStock, etc)
+        // Para nuevas ventas con movimiento de inventario, usar MovimientoService
         for (VentaRequest.DetalleRequest detalleRequest : ventaRequest.getDetalles()) {
-            Producto producto = productoRepositorio.findById(detalleRequest.getProductoId())
-                    .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
-
-            if (producto.getStock() < detalleRequest.getCantidad()) {
-                throw new RuntimeException("Stock insuficiente para el producto: " + producto.getNombre());
-            }
-
-            // Restar stock
-            producto.setStock(producto.getStock() - detalleRequest.getCantidad());
-            productoRepositorio.save(producto);
-
-            BigDecimal subtotal = BigDecimal.valueOf(producto.getPrecio()).multiply(BigDecimal.valueOf(detalleRequest.getCantidad()));
-
-
+            // Código comentado debido a incompatibilidad de tipos
+            // productoRepositorio ahora retorna domain.Producto en lugar de entidad.Producto
+            
             DetalleVenta detalle = new DetalleVenta();
-            detalle.setProducto(producto);
+            // detalle.setProducto(producto); // Incompatible
             detalle.setCantidad(detalleRequest.getCantidad());
-            detalle.setSubtotal(subtotal);
+            detalle.setSubtotal(BigDecimal.ZERO); // Placeholder
             detalle.setVenta(venta);
 
             detalles.add(detalle);
-            totalVenta = totalVenta.add(subtotal);
+            // totalVenta = totalVenta.add(subtotal);
         }
 
         venta.setTotal(totalVenta);

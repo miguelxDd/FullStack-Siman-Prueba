@@ -1,110 +1,137 @@
-import React, { useState, useEffect } from "react";
-import Registro from "./paginas/Registro";
-import Login from "./paginas/Login";
-import Footer from "./componentes/Footer";
-import Navbar from "./componentes/Navbar";
-import Swal from "sweetalert2";
-import api from "./api";
-import AdminDashboard from "./paginas/AdminDashboard";
-import { obtenerRolDesdeToken } from "./api"; // Importamos la función que decodifica el rol
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import 'primereact/resources/themes/lara-light-blue/theme.css';
+import 'primereact/resources/primereact.min.css';
+import 'primeicons/primeicons.css';
+import 'primeflex/primeflex.css';
 
-const App = () => {
-  const [autenticado, setAutenticado] = useState(false);
-  const [vista, setVista] = useState("login");
-  const [rol, setRol] = useState(null); // Aquí se guarda el rol extraído del token
+import Navbar from './componentes/Navbar';
+import Footer from './componentes/Footer';
+import Login from './paginas/Login';
+import Registro from './paginas/Registro';
+import AdminDashboard from './paginas/AdminDashboard';
+import OperadorDashboard from './paginas/OperadorDashboard';
+import RutaPrivada from './componentes/RutaPrivada';
+import ProductosList from './componentes/productos/ProductosList';
+import BodegasList from './componentes/bodegas/BodegasList';
+import StockList from './componentes/stock/StockList';
+import MovimientosForm from './componentes/movimientos/MovimientosForm';
+import KardexList from './componentes/kardex/KardexList';
+import AsientosList from './componentes/asientos/AsientosList';
+import './App.css';
 
-  useEffect(() => {
-    const tokenGuardado = localStorage.getItem("token");
-    if (tokenGuardado) {
-      validarToken(tokenGuardado);
-    }
-  }, []);
-
-  const validarToken = (token) => {
-    api
-      .get("/auth/validar-token", {
-        headers: { Authorization: `Bearer ${token}` },
-      })
-      .then(() => {
-        const rolExtraido = obtenerRolDesdeToken();
-        setRol(rolExtraido);
-        setAutenticado(true);
-        setVista("adminDashboard");
-      })
-      .catch(() => {
-        limpiarSesion();
-      });
-  };
-
-  const manejarLogin = (token, refreshToken) => {
-    localStorage.setItem("token", token);
-    localStorage.setItem("refreshToken", refreshToken);
-    const rolExtraido = obtenerRolDesdeToken();
-    setRol(rolExtraido);
-    setAutenticado(true);
-    setVista("adminDashboard");
-  };
-
-  const manejarLogout = () => {
-    Swal.fire({
-      title: "¿Estás seguro?",
-      text: "¿Deseas cerrar sesión?",
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonColor: "#d33",
-      cancelButtonColor: "#3085d6",
-      confirmButtonText: "Sí, cerrar sesión",
-      cancelButtonText: "Cancelar",
-    }).then((result) => {
-      if (result.isConfirmed) {
-        const refreshToken = localStorage.getItem("refreshToken");
-
-        if (!refreshToken) {
-          Swal.fire("Error", "No se encontró el refresh token.", "error");
-          limpiarSesion();
-          return;
-        }
-
-        api
-          .post(`/auth/logout?refreshToken=${refreshToken}`)
-          .then(() => {
-            Swal.fire("Sesión cerrada", "Has cerrado sesión correctamente.", "success");
-            limpiarSesion();
-          })
-          .catch((error) => {
-            console.error("Error al cerrar sesión:", error);
-            Swal.fire("Error", "El refresh token es inválido o ya expiró.", "error");
-            limpiarSesion();
-          });
-      }
-    });
-  };
-
-  const limpiarSesion = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("refreshToken");
-    setAutenticado(false);
-    setRol(null);
-    setVista("login");
-  };
-
+function App() {
   return (
-    <div className="bg-gray-100 min-h-screen">
-      {autenticado && <Navbar manejarLogout={manejarLogout} setVista={setVista} rol={rol} />}
-
-      <main className="max-w-4xl mx-auto py-6">
-        {!autenticado && vista === "login" && (
-          <Login onLoginExitoso={manejarLogin} />
-        )}
-        {!autenticado && vista === "registro" && (
-          <Registro onLoginExitoso={manejarLogin} />
-        )}
-        {autenticado && <AdminDashboard vista={vista} setVista={setVista} rol={rol} />}
-      </main>
-
-      {autenticado && <Footer />}
-    </div>
+    <Router>
+      <div className="App">
+        <Navbar />
+        <ToastContainer
+          position="top-right"
+          autoClose={5000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+          theme="light"
+        />
+        
+        <div className="app-content">
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route path="/registro" element={<Registro />} />
+            
+            {/* Rutas protegidas */}
+            <Route
+              path="/admin"
+              element={
+                <RutaPrivada rolesPermitidos={['ADMIN']}>
+                  <AdminDashboard />
+                </RutaPrivada>
+              }
+            />
+            
+            <Route
+              path="/operador"
+              element={
+                <RutaPrivada rolesPermitidos={['OPERADOR']}>
+                  <OperadorDashboard />
+                </RutaPrivada>
+              }
+            />
+            
+            {/* Módulo de Productos */}
+            <Route
+              path="/productos"
+              element={
+                <RutaPrivada rolesPermitidos={['ADMIN', 'OPERADOR']}>
+                  <ProductosList />
+                </RutaPrivada>
+              }
+            />
+            
+            {/* Módulo de Bodegas */}
+            <Route
+              path="/bodegas"
+              element={
+                <RutaPrivada rolesPermitidos={['ADMIN', 'OPERADOR']}>
+                  <BodegasList />
+                </RutaPrivada>
+              }
+            />
+            
+            {/* Módulo de Stock */}
+            <Route
+              path="/stock"
+              element={
+                <RutaPrivada rolesPermitidos={['ADMIN', 'OPERADOR']}>
+                  <StockList />
+                </RutaPrivada>
+              }
+            />
+            
+            {/* Módulo de Movimientos */}
+            <Route
+              path="/movimientos"
+              element={
+                <RutaPrivada rolesPermitidos={['ADMIN', 'OPERADOR']}>
+                  <MovimientosForm />
+                </RutaPrivada>
+              }
+            />
+            
+            {/* Módulo de Kardex */}
+            <Route
+              path="/kardex"
+              element={
+                <RutaPrivada rolesPermitidos={['ADMIN', 'OPERADOR']}>
+                  <KardexList />
+                </RutaPrivada>
+              }
+            />
+            
+            {/* Módulo de Asientos Contables */}
+            <Route
+              path="/asientos"
+              element={
+                <RutaPrivada rolesPermitidos={['ADMIN', 'OPERADOR']}>
+                  <AsientosList />
+                </RutaPrivada>
+              }
+            />
+            
+            <Route path="/" element={<Navigate to="/login" />} />
+          </Routes>
+        </div>
+        
+        <Footer />
+      </div>
+    </Router>
   );
-};
+}
 
 export default App;

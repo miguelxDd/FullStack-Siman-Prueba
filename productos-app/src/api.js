@@ -13,6 +13,7 @@ api.interceptors.request.use(
     const token = localStorage.getItem("token");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
+      console.debug("✅ [REQUEST] Token añadido a:", config.url);
     } else {
       console.warn("🟡 [REQUEST] No token en localStorage para:", config.url);
     }
@@ -112,7 +113,11 @@ export const obtenerRolDesdeToken=()=>{
   try{
     const payloadBase64 = token.split(".")[1];
     const payload = JSON.parse(atob(payloadBase64));
-    return payload.roles || null;
+    const raw = payload.roles || null;
+    if (!raw) return null;
+    // El backend guarda roles como cadena separada por comas: "ADMIN,OPERADOR"
+    if (Array.isArray(raw)) return raw;
+    return raw.split(',').map(r => r.trim()).filter(r => r.length>0);
   } catch (error) {
     console.error("Error al obtener roles desde el token:", error);
     return null;

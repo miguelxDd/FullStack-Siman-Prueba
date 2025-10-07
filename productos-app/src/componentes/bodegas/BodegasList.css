@@ -1,0 +1,52 @@
+.bodegas-container {
+    padding: 1rem;
+}
+
+.datatable-bodegas {
+    font-size: 0.95rem;
+}
+
+.datatable-bodegas .p-datatable-header {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    padding: 1rem;
+}
+
+.datatable-bodegas .p-column-filter-input {
+    width: 100%;
+}
+
+.datatable-bodegas .p-badge {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+.field {
+    margin-bottom: 1.5rem;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.text-red-500 {
+    color: #ef4444;
+}
+
+.p-error {
+    color: #e24c4c;
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+}
+
+@media screen and (max-width: 768px) {
+    .bodegas-container {
+        padding: 0.5rem;
+    }
+    
+    .datatable-bodegas {
+        font-size: 0.85rem;
+    }
+}

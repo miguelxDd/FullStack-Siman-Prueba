@@ -11,7 +11,12 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
-@Service
+
+/**
+ * @deprecated Servicio del sistema legacy de ventas. Sistema de ventas será rediseñado.
+ */
+@Deprecated
+// @Service // Comentado - usa entidades legacy deprecadas
 public class ReporteServicio {
     private final DetalleVentaRepositorio detalleVentaRepositorio;
     private final VentaRepositorio ventaRepositorio;

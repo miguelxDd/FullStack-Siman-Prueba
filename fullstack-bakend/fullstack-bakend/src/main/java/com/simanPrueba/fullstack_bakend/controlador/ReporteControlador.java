@@ -10,8 +10,12 @@ import org.springframework.web.bind.annotation.RestController;
 import java.math.BigDecimal;
 import java.util.List;
 
-@RestController
-@RequestMapping("/reportes")
+/**
+ * @deprecated Controlador del sistema legacy de reportes. Sistema de ventas será rediseñado.
+ */
+@Deprecated
+// @RestController // Comentado - usa servicios legacy deprecados
+// @RequestMapping("/reportes")
 public class ReporteControlador {
     private final ReporteServicio reporteServicio;
     // Constructor

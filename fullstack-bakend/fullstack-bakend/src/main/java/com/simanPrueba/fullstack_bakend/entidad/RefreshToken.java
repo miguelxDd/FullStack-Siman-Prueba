@@ -26,7 +26,11 @@ public class RefreshToken {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
+    
+    @Column(name = "fecha_creacion")
     private LocalDateTime fechaCreacion= LocalDateTime.now();
+    
+    @Column(name = "fecha_expiracion")
     private LocalDateTime fechaExpiracion;
 
     private Boolean usado= false;

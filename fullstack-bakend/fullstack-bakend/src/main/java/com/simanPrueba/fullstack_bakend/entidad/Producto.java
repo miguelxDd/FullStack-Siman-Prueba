@@ -2,9 +2,12 @@ package com.simanPrueba.fullstack_bakend.entidad;
 
 import jakarta.persistence.*;
 
-
-@Entity
-@Table(name = "productos")
+/**
+ * @deprecated Esta entidad es legacy. Usar com.simanPrueba.fullstack_bakend.domain.Producto
+ */
+@Deprecated
+// @Entity // Comentado para evitar conflicto con domain.Producto
+// @Table(name = "productos")
 public class Producto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

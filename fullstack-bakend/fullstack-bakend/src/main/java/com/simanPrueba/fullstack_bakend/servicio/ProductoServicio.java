@@ -1,6 +1,6 @@
 package com.simanPrueba.fullstack_bakend.servicio;
 
-import com.simanPrueba.fullstack_bakend.entidad.Producto;
+import com.simanPrueba.fullstack_bakend.domain.Producto;
 import com.simanPrueba.fullstack_bakend.repositorio.ProductoRepositorio;
 import jakarta.transaction.Transactional;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -35,8 +35,10 @@ public class ProductoServicio {
         return productoRepositorio.findById(id)
                 .map(producto -> {
                     producto.setNombre(productoActualizado.getNombre());
-                    producto.setPrecio(productoActualizado.getPrecio());
-                    producto.setStock(productoActualizado.getStock());
+                    producto.setDescripcion(productoActualizado.getDescripcion());
+                    producto.setUnidadMedida(productoActualizado.getUnidadMedida());
+                    // Nota: Precio y stock no existen en domain.Producto
+                    // domain.Producto maneja inventario en ProductoBodega
                     return productoRepositorio.save(producto);
                 })
                 .orElseThrow(() -> new RuntimeException("Producto no encontrado"));

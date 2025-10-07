@@ -1,6 +1,6 @@
 package com.simanPrueba.fullstack_bakend.controlador;
 
-import com.simanPrueba.fullstack_bakend.entidad.Producto;
+import com.simanPrueba.fullstack_bakend.domain.Producto;
 import com.simanPrueba.fullstack_bakend.servicio.ProductoServicio;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;

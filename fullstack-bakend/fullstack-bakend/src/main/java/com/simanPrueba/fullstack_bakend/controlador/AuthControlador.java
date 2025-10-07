@@ -58,8 +58,9 @@ public class AuthControlador {
 
         RefreshToken token = tokenOptional.get();
 
-        if (token.getFechaExpiracion().isBefore(LocalDateTime.now()) || token.getUsado()) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Refresh token expirado o ya usado.");
+        // Solo validar expiración, permitir reutilizar el refresh token
+        if (token.getFechaExpiracion().isBefore(LocalDateTime.now())) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Refresh token expirado.");
         }
 
         // ✅ Si el token es válido, genera nuevo JWT:

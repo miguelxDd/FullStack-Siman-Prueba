@@ -2,17 +2,28 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
+import { Provider } from 'react-redux';
+import { store } from './store/store';
 import reportWebVitals from './reportWebVitals';
 import "primereact/resources/themes/lara-light-indigo/theme.css"; 
 import "primereact/resources/primereact.min.css"; 
 import "primeicons/primeicons.css"; 
 import "primeflex/primeflex.css";
+import PrimeReact from 'primereact/api';
+
+// Configuración global de PrimeReact para evitar errores de contexto
+PrimeReact.ripple = true;
+PrimeReact.inputStyle = 'filled';
+// appendTo determina dónde se montan los overlays. document.body suele ser seguro.
+PrimeReact.appendTo = document.body;
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <Provider store={store}>
+      <App />
+    </Provider>
   </React.StrictMode>
 );
 
